@@ -34,6 +34,7 @@ import org.exmaralda.exakt.search.SearchResultInterface;
 import org.exmaralda.exakt.search.SearchResultList;
 import org.exmaralda.exakt.search.SimpleSearchResult;
 import org.exmaralda.exakt.search.analyses.AnalysisInterface;
+import org.jdom.output.Format;
 /**
  *
  * @author thomas
@@ -85,12 +86,13 @@ public class FileIO {
     }
     
     public static void writeDocumentToLocalFile(String pathToDocument, Document document) throws IOException{
-        XMLOutputter xmlOutputter = new XMLOutputter();
-        //String docString = xmlOutputter.outputString(document);        
-        FileOutputStream fos = new FileOutputStream(new File(pathToDocument));        
-        xmlOutputter.output(document,fos);
+        //XMLOutputter xmlOutputter = new XMLOutputter();
+        XMLOutputter xmlOutputter = new XMLOutputter(Format.getRawFormat().setEncoding("UTF-8"));
+        //String docString = xmlOutputter.outputString(document);
+        try (FileOutputStream fos = new FileOutputStream(new File(pathToDocument))) {
+            xmlOutputter.output(document,fos);
+        }    
         //fos.write(docString.getBytes("UTF-8"));
-        fos.close();    
     }
     
     public static Document COMASearchResultListToXML(SearchResultList list, 

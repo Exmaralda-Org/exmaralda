@@ -6,7 +6,9 @@ package org.exmaralda.webservices;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.jdom.JDOMException;
@@ -29,7 +31,16 @@ public class TestG2PConnector {
     }
 
     private void doit() throws IOException, JDOMException {
-        G2PConnector mc = new G2PConnector();
+        List<String> strings = new ArrayList<>(List.of("eins", "zwei", "drei", "achtundzwanzig"));
+        G2PLookup g2pLookup = new G2PLookup();
+        List<String> result = g2pLookup.lookupForms(strings, "deu");
+        
+        for (int i=0; i<strings.size(); i++){
+            System.out.println(strings.get(i) + " --- " + result.get(i));
+        }
+        
+        System.exit(0);
+        G2PConnector g2pConnector = new G2PConnector();
          
         File inFile = new File("C:\\Users\\bernd\\OneDrive\\Desktop\\neu_27.txt");
         
@@ -46,7 +57,7 @@ public class TestG2PConnector {
             otherParameters.put(s[0], s[1]);
         }
         
-        String result = mc.callG2P(inFile, otherParameters);
-        System.out.println(result);
+        String result1 = g2pConnector.callG2P(inFile, otherParameters);
+        System.out.println(result1);
     }
 }
