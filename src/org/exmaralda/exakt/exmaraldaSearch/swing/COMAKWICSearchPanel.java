@@ -968,7 +968,12 @@ public class COMAKWICSearchPanel extends javax.swing.JPanel
             int ret = javax.swing.JOptionPane.showConfirmDialog(this, message, "Warning", javax.swing.JOptionPane.YES_NO_OPTION);
             //JOptionPane.showOptionDialog(praatButton, message, message, WIDTH, HEIGHT, icon, ADDITIONAL_DATA_LOCATORS, kwicTable)
             //if (ret==javax.swing.JOptionPane.NO_OPTION) return;
-            rememberedColumnConfiguration = getKWICTable().getWrappedModel().getKWICColumnConfiguration();            
+            if (ret == JOptionPane.YES_OPTION) {
+                rememberedColumnConfiguration =
+                        getKWICTable().getWrappedModel()
+                                      .getKWICColumnConfiguration();
+            }            
+            //rememberedColumnConfiguration = getKWICTable().getWrappedModel().getKWICColumnConfiguration();            
         }
 
         
@@ -1099,12 +1104,34 @@ public class COMAKWICSearchPanel extends javax.swing.JPanel
         
         
         ((COMAKWICTable)(kwicTable)).setWrappedModel(tableModel);
-        if (searchTypeComboBox.getSelectedIndex()==1){
+
+
+        // Then add the annotation column for the current search
+        /*if (searchTypeComboBox.getSelectedIndex()==1){
             // annotation search
             tableModel.addAnalysis(new org.exmaralda.exakt.search.analyses.FreeAnalysis((String)(annotationComboBox.getSelectedItem())));
+        }*/
+        if (searchTypeComboBox.getSelectedIndex() == 1) {
+
+            org.exmaralda.exakt.search.analyses.FreeAnalysis fa =
+                new org.exmaralda.exakt.search.analyses.FreeAnalysis(
+                    (String) annotationComboBox.getSelectedItem());
+
+            fa.isAnnotation = true;
+            tableModel.addAnalysis(fa);
+        }       
+        
+        // change for #577: restore previous columns first
+        if (rememberedColumnConfiguration!=null){
+            tableModel.setKWICColumnConfiguration(rememberedColumnConfiguration);
         }
-        tableModel.addTableModelListener(this);
-                
+        
+        // Synchronise the panel's result list with the model
+        searchResultList = tableModel.getData();
+
+        tableModel.addTableModelListener(this);        
+        
+        
         HashSet<String> hereTypes = getSearchResultList().getTypes();
         inputHelperDialog.inputHelperPanel.setTypes(hereTypes);
 
@@ -1122,9 +1149,9 @@ public class COMAKWICSearchPanel extends javax.swing.JPanel
                 );
         this.fireCOMAKWICSearchPanelEvent(ev);
         
-        if (rememberedColumnConfiguration!=null){
+        /*if (rememberedColumnConfiguration!=null){
             tableModel.setKWICColumnConfiguration(rememberedColumnConfiguration);
-        }
+        }*/
 
 
         ((COMAKWICTable)(kwicTable)).adjustColumns();

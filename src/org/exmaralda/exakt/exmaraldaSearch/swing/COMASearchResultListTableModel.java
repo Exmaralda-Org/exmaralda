@@ -271,12 +271,27 @@ public class COMASearchResultListTableModel extends org.exmaralda.exakt.search.s
     
     public void setKWICColumnConfiguration(KWICColumnConfiguration columnConfiguration){
         // Remove all existing additional columns
-        metaIdentifiers = null;
+        /*metaIdentifiers = null;
         for (int i=0; i<getColumnCount(); i++){
             if (!(isAnalysisColumn(i))) continue;
             removeAnalysisAtColumn(i);
             i--;
-        }
+        }*/
+        // changed for #577
+        metaIdentifiers = null;
+        for (int i=0; i<getColumnCount(); i++){
+            if (!(isAnalysisColumn(i))) continue;
+
+            AnalysisInterface ai = getAnalysisForColumn(i);
+
+            if (ai instanceof FreeAnalysis
+                    && ((FreeAnalysis) ai).isAnnotation) {
+                continue;
+            }
+
+            removeAnalysisAtColumn(i);
+            i--;
+        }        
         fireTableStructureChanged();
         
         
@@ -302,8 +317,31 @@ public class COMASearchResultListTableModel extends org.exmaralda.exakt.search.s
                             break;    
                     }
                     break;
-                case "annotation" :                    
-                    break;
+                /*case "annotation" :                    
+                    break;                    */
+                // for #577: the case was ignored until now :-/    
+                case "annotation" :
+                    boolean alreadyPresent = getData().getAnalyses()
+                            .stream()
+                            .anyMatch(a -> a instanceof FreeAnalysis
+                                    && ((FreeAnalysis) a).isAnnotation
+                                    && a.getName().equals(entry.name));
+
+                    if (!alreadyPresent) {
+                        try {
+                            SearchResultList newList =
+                                    getData().addAnnotationAsAnalysis(
+                                            entry.name,
+                                            this,
+                                            SearchResultList.EXACT_OVERLAP);
+
+                            setData(newList);
+
+                        } catch (org.xml.sax.SAXException ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                    break;                    
                 case "metadata" :                    
                     String type = entry.cl;
                     String name = entry.name;
