@@ -36,7 +36,7 @@ import org.xml.sax.SAXException;
  */
 public class InelEventBasedSegmentation extends AbstractSegmentation {
 
-    String XSL = "/org/exmaralda/partitureditor/jexmaralda/xsl/InelEventBasedSegmentation.xsl";
+    //String XSL = "/org/exmaralda/partitureditor/jexmaralda/xsl/InelEventBasedSegmentation.xsl";
     String[] WORD_EXTERNAL_PUNCUTATION = {
             "\\s", // white space 
             "\\(", // opening round parenthesis 

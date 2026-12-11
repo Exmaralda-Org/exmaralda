@@ -1228,25 +1228,31 @@ public final class ApplicationControl extends AbstractTimeviewPartiturPlayerCont
         }
     }
 
-    public void mergeTranscriptions(File f) {
+    public void mergeTranscriptions(File otherFile) {
         setView(0);
 
-        EventListTranscription elt;
+        EventListTranscription otherELT;
+        TranscriptionHead otherHead;
         try {
-            elt = org.exmaralda.folker.io.EventListTranscriptionXMLReaderWriter.readXML(f);
+            otherELT = org.exmaralda.folker.io.EventListTranscriptionXMLReaderWriter.readXML(otherFile);
+            otherHead = new TranscriptionHead(otherFile);
         } catch (IOException | IllegalArgumentException | ParserConfigurationException | TransformerException | JexmaraldaException | JDOMException | SAXException ex) {
             Logger.getLogger(ApplicationControl.class.getName()).log(Level.SEVERE, null, ex);
             displayException(ex);
-            status(FOLKERInternationalizer.getString("error.reading") + f.getAbsolutePath() + ". ");
+            status(FOLKERInternationalizer.getString("error.reading") + otherFile.getAbsolutePath() + ". ");
             return;
         }
 
-        getTranscription().mergeTranscriptions(elt);
-
+        getTranscription().mergeTranscriptions(otherELT);
+        getTranscriptionHead().mergeMaskEntries(otherHead);
+        
+        
+        
+        //this.getTranscriptionHead().addMaskSegment(selectionStart, selectionEnd, TIME_NOW);
         reset();
         // added 05-10-2009
         DOCUMENT_CHANGED = true;
-        status(FOLKERInternationalizer.getString("status.merge1") + f.getAbsolutePath() + FOLKERInternationalizer.getString("status.merge2"));
+        status(FOLKERInternationalizer.getString("status.merge1") + otherFile.getAbsolutePath() + FOLKERInternationalizer.getString("status.merge2"));
 
     }
 

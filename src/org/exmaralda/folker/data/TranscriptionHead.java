@@ -185,6 +185,27 @@ public class TranscriptionHead {
         clonedHeadElement.addContent(headElement.cloneContent());
         return new TranscriptionHead(clonedHeadElement);
     }
+
+    public void mergeMaskEntries(TranscriptionHead otherHead) {
+        Element otherMaskElement = otherHead.getMaskElement();
+        if (otherMaskElement==null){
+            // nothing to merge
+            return;
+        }
+
+        Element thisMaskElement = getMaskElement();
+        if (thisMaskElement==null){
+            generateMaskElement();
+        }
+        //  <mask-segment start="88.0413996769819" end="88.37739738723329">Erik --&gt; Philip</mask - segment
+        List otherMaskEntries = otherMaskElement.getChildren("mask-segment");
+        for (Object o : otherMaskEntries){
+            Element otherMaskEntry = (Element)o;
+            double start = Double.parseDouble(otherMaskEntry.getAttributeValue("start"));
+            double end = Double.parseDouble(otherMaskEntry.getAttributeValue("end"));
+            addMaskSegment(start, end, otherMaskEntry.getText());
+        }
+    }
     
     
     

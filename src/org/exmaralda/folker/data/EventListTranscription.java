@@ -521,6 +521,7 @@ public class EventListTranscription {
            addEvent(event.getStartpoint().getTime(), event.getEndpoint().getTime(), event.getText(), event.getSpeaker());
            //this.eventlist.addEvent(event);
        }
+
     }
 
     public EventListTranscription splitTranscription(double splitTime) throws IOException {
