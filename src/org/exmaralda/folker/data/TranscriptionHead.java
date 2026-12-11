@@ -201,8 +201,8 @@ public class TranscriptionHead {
         List otherMaskEntries = otherMaskElement.getChildren("mask-segment");
         for (Object o : otherMaskEntries){
             Element otherMaskEntry = (Element)o;
-            double start = Double.parseDouble(otherMaskEntry.getAttributeValue("start"));
-            double end = Double.parseDouble(otherMaskEntry.getAttributeValue("end"));
+            double start = Double.parseDouble(otherMaskEntry.getAttributeValue("start")) * 1000.0;
+            double end = Double.parseDouble(otherMaskEntry.getAttributeValue("end")) * 1000.0;
             addMaskSegment(start, end, otherMaskEntry.getText());
         }
     }
