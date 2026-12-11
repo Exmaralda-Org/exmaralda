@@ -5,6 +5,9 @@
 ; ArchitecturesInstallIn64BitMode=x64
 ; Warning: Architecture identifier "x64" is deprecated. Substituting "x64os", but note that "x64compatible" is preferred in most cases. See the "Architecture Identifiers" topic in help file for more information.
 ArchitecturesInstallIn64BitMode=x64compatible
+; following two lines are new for #580
+SignTool=MySignTool
+SignedUninstaller=yes
 
 AppName=EXMARaLDA
 AppVerName=EXMARaLDA @version@
