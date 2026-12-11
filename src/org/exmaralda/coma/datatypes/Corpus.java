@@ -91,7 +91,7 @@ public class Corpus extends ComaDatatype {
 		}
 
 		html += (setting != null) ? setting.toHTML(true, false) : "";
-		// treat speakers seperately
+		// treat speakers separately
 		if (withSpeakers) {
 			for (Speaker s : setting.getSpeakers()) {
 				html += (location != null) ? s.toHTML(location.getPeriod(),
