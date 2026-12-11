@@ -14,6 +14,7 @@ package org.exmaralda.orthonormal.application;
 //import com.apple.eawt.ApplicationEvent;
 import java.awt.desktop.OpenFilesEvent;
 import java.io.File;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
@@ -421,7 +422,7 @@ public class ApplicationFrame extends javax.swing.JFrame implements org.exmarald
         wordListButtonPanel.add(oovToggleButton);
 
         normalisationRatioButton.setText("%");
-        normalisationRatioButton.setToolTipText("Normalisierungsquote berechnen");
+        normalisationRatioButton.setToolTipText("Statistiken anzeigen");
         normalisationRatioButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 normalisationRatioButtonActionPerformed(evt);
@@ -539,9 +540,18 @@ public class ApplicationFrame extends javax.swing.JFrame implements org.exmarald
     }//GEN-LAST:event_xmlRadioButtonMouseClicked
 
     private void normalisationRatioButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_normalisationRatioButtonActionPerformed
-        double ratio = applicationControl.getTranscription().getNormalisationRatio();
-        JOptionPane.showMessageDialog(this, 
-                "Die Normalisierungsquote für dieses Dokument ist:\n" + Double.toString(ratio * 100) + "%");
+        // changed for #582        
+        /*double ratio = applicationControl.getTranscription().getNormalisationRatio();
+        JOptionPane.showMessageDialog(this,
+        "Die Normalisierungsquote für dieses Dokument ist:\n" + Double.toString(ratio * 100) + "%");*/
+        Map<String, String> statistics = applicationControl.getTranscription().getStatistics();
+        String html = "<html>"; 
+        for (String key : statistics.keySet()){
+            String value = statistics.get(key);
+            html+="<b><font color='black'>" + key + "</font></b>: " + value + "<br/>";            
+        }
+        html+="</html>";
+        JOptionPane.showMessageDialog(this, html, "Statistics", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_normalisationRatioButtonActionPerformed
 
     private void oovToggleButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_oovToggleButtonActionPerformed

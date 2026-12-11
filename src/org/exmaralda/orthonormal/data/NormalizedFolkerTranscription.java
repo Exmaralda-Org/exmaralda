@@ -273,6 +273,30 @@ public class NormalizedFolkerTranscription {
             return -1.0;
         }
     }
+    
+    public Map<String, String> getStatistics(){
+        Map<String, String> result = new HashMap<>();
+        List<Element> allWords = this.getWords();
+        List<String> allTranscribedWords = new ArrayList<>();
+        List<String> allNormalizedWords = new ArrayList<>();
+        for (Element word : allWords){
+            allTranscribedWords.add(word.getText());
+            String norm = word.getAttributeValue("n");
+            if (norm==null){
+                norm=word.getText();
+            }
+            for (String token : norm.split(" ")){
+                allNormalizedWords.add(token);
+            }
+        }
+        result.put("Normalisierungsquote", Double.toString(getNormalisationRatio()*100) + "%");
+        result.put("Transkribierte Tokens", Integer.toString(allTranscribedWords.size()));
+        result.put("Transkribierte Types", Integer.toString(new HashSet<>(allTranscribedWords).size()));
+        result.put("Normalisierte Tokens", Integer.toString(allNormalizedWords.size()));
+        result.put("Normalisierte Types", Integer.toString(new HashSet<>(allNormalizedWords).size()));
+        
+        return result;
+    }
 
     public void indexSpeakers() {
         speakerMappings  = new HashMap<>();
