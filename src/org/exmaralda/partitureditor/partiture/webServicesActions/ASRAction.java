@@ -12,7 +12,7 @@ import org.exmaralda.partitureditor.fsm.FSMException;
 import org.exmaralda.partitureditor.jexmaralda.JexmaraldaException;
 import org.exmaralda.partitureditor.partiture.PartitureTableEvent;
 import org.exmaralda.partitureditor.partiture.PartitureTableWithActions;
-import org.exmaralda.webservices.swing.WebServiceProgessDialog;
+import org.exmaralda.webservices.ASRBroker;
 import org.exmaralda.webservices.swing.ASRParameterDialog;
 import org.jdom.JDOMException;
 import org.xml.sax.SAXException;
@@ -72,20 +72,39 @@ public class ASRAction extends org.exmaralda.partitureditor.partiture.AbstractTa
         String prompt = settings.get("WHISPER-PROMPT", "");
         String language = settings.get("WHISPER-LANGUAGE", "--");
 
-        whisperParameterDialog.setParameters(apiKey, prompt, language);
+        String whisperCPPExecutable = settings.get("WHISPER-CPP-EXECUTABLE", "");
+        String whisperCPPModel = settings.get("WHISPER-CPP-MODEL", "");
+        
+        String asrMethod = settings.get("ASR-ACTIVATED-SERVICE", "");
+        ASRBroker.ASR_METHODS method = ASRBroker.ASR_METHODS.WHISPER_CPP_LOCAL;
+        if (asrMethod.length()>0){
+            method = ASRBroker.ASR_METHODS.valueOf(asrMethod);
+        }
+        
+        
+        whisperParameterDialog.setParameters(apiKey, prompt, language, whisperCPPExecutable, whisperCPPModel, method);
         
         whisperParameterDialog.setLocationRelativeTo(table);
         whisperParameterDialog.setVisible(true);
         if (!whisperParameterDialog.approved) return;
-        final HashMap<String, Object> whisperParameters = whisperParameterDialog.getWhisperParameters();
+        final HashMap<String, Object> allParameters = whisperParameterDialog.getAllParameters();
         
         // write the parameters to the preferences
-        String apiKeyInput = (String) whisperParameters.get("API-KEY");
+        String apiKeyInput = (String) allParameters.get("API-KEY");
         settings.put("WHISPER-API-KEY", apiKeyInput);        
-        String promptInput = (String)whisperParameters.get("PROMPT");
+        String promptInput = (String)allParameters.get("PROMPT");
         settings.put("WHISPER-PROMPT", promptInput);        
-        String languageInput = (String)whisperParameters.get("SOURCE-LANGUAGE");
+        String languageInput = (String)allParameters.get("SOURCE-LANGUAGE");
         settings.put("WHISPER-LANGUAGE", languageInput);        
+        
+        String whisperCPPExecutableInput = (String) allParameters.get("WHISPER-CPP-EXECUTABLE");
+        settings.put("WHISPER-CPP-EXECUTABLE", whisperCPPExecutableInput);        
+        String whisperCPPModelInput = (String) allParameters.get("WHISPER-CPP-MODEL");
+        settings.put("WHISPER-CPP-MODEL", whisperCPPModelInput);        
+        
+        ASRBroker.ASR_METHODS methodInput = (ASRBroker.ASR_METHODS) allParameters.get("ASR-ACTIVATED-SERVICE");
+        settings.put("ASR-ACTIVATED-SERVICE", methodInput.toString());
+        
     }
     
 }

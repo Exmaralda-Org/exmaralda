@@ -5,13 +5,18 @@
 package org.exmaralda.webservices.swing;
 
 import java.awt.Desktop;
+import java.awt.Font;
+import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.HashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.ButtonModel;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import org.exmaralda.webservices.ASRBroker;
 
 /**
  *
@@ -119,6 +124,14 @@ public class ASRParameterDialog extends javax.swing.JDialog {
         gatDEButton = new javax.swing.JButton();
         specificOptionsTabbedPane = new javax.swing.JTabbedPane();
         whisperCPPPanel = new javax.swing.JPanel();
+        whisperCPPExecutablePanel = new javax.swing.JPanel();
+        whCPPLabel = new javax.swing.JLabel();
+        whCPPTextField = new javax.swing.JTextField();
+        whCPPBrowseButton = new javax.swing.JButton();
+        whisperCPPModelPanel = new javax.swing.JPanel();
+        whCPPLabel1 = new javax.swing.JLabel();
+        whCPPModelTextField = new javax.swing.JTextField();
+        whCPPModelBrowseButton = new javax.swing.JButton();
         whisperOpenAIPanel = new javax.swing.JPanel();
         warningPanel = new javax.swing.JPanel();
         showWarningButton = new javax.swing.JButton();
@@ -133,6 +146,7 @@ public class ASRParameterDialog extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("ASR Parameters");
+        setPreferredSize(new java.awt.Dimension(800, 600));
 
         mainPanel.setLayout(new javax.swing.BoxLayout(mainPanel, javax.swing.BoxLayout.Y_AXIS));
 
@@ -141,20 +155,40 @@ public class ASRParameterDialog extends javax.swing.JDialog {
         activatedASRButtonGroup.add(whisperCPPRadioButton);
         whisperCPPRadioButton.setSelected(true);
         whisperCPPRadioButton.setText("Whisper CPP (local)");
+        whisperCPPRadioButton.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                whisperCPPRadioButtonItemStateChanged(evt);
+            }
+        });
         activeServicePanel.add(whisperCPPRadioButton);
 
         activatedASRButtonGroup.add(whisperOpenAIRadioButton);
         whisperOpenAIRadioButton.setText("Whisper OpenAI");
+        whisperOpenAIRadioButton.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                whisperCPPRadioButtonItemStateChanged(evt);
+            }
+        });
         activeServicePanel.add(whisperOpenAIRadioButton);
 
         activatedASRButtonGroup.add(transcribeGPTRadioButton);
         transcribeGPTRadioButton.setText("TranscribeGPT");
         transcribeGPTRadioButton.setEnabled(false);
+        transcribeGPTRadioButton.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                whisperCPPRadioButtonItemStateChanged(evt);
+            }
+        });
         activeServicePanel.add(transcribeGPTRadioButton);
 
         activatedASRButtonGroup.add(RevAI);
         RevAI.setText("RevAI");
         RevAI.setEnabled(false);
+        RevAI.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                whisperCPPRadioButtonItemStateChanged(evt);
+            }
+        });
         activeServicePanel.add(RevAI);
 
         mainPanel.add(activeServicePanel);
@@ -232,6 +266,47 @@ public class ASRParameterDialog extends javax.swing.JDialog {
         promptsPanel.add(promptButtonPanel, java.awt.BorderLayout.EAST);
 
         mainPanel.add(promptsPanel);
+
+        whisperCPPPanel.setLayout(new javax.swing.BoxLayout(whisperCPPPanel, javax.swing.BoxLayout.Y_AXIS));
+
+        whisperCPPExecutablePanel.setLayout(new javax.swing.BoxLayout(whisperCPPExecutablePanel, javax.swing.BoxLayout.LINE_AXIS));
+
+        whCPPLabel.setText("Whisper CPP Executable: ");
+        whisperCPPExecutablePanel.add(whCPPLabel);
+
+        whCPPTextField.setMaximumSize(new java.awt.Dimension(20000, 22));
+        whCPPTextField.setPreferredSize(new java.awt.Dimension(200, 22));
+        whisperCPPExecutablePanel.add(whCPPTextField);
+
+        whCPPBrowseButton.setText("Browse...");
+        whCPPBrowseButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                whCPPBrowseButtonActionPerformed(evt);
+            }
+        });
+        whisperCPPExecutablePanel.add(whCPPBrowseButton);
+
+        whisperCPPPanel.add(whisperCPPExecutablePanel);
+
+        whisperCPPModelPanel.setLayout(new javax.swing.BoxLayout(whisperCPPModelPanel, javax.swing.BoxLayout.LINE_AXIS));
+
+        whCPPLabel1.setText("Whisper CPP Model: ");
+        whCPPLabel1.setPreferredSize(new java.awt.Dimension(133, 16));
+        whisperCPPModelPanel.add(whCPPLabel1);
+
+        whCPPModelTextField.setMaximumSize(new java.awt.Dimension(20000, 22));
+        whCPPModelTextField.setPreferredSize(new java.awt.Dimension(200, 22));
+        whisperCPPModelPanel.add(whCPPModelTextField);
+
+        whCPPModelBrowseButton.setText("Browse...");
+        whCPPModelBrowseButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                whCPPModelBrowseButtonActionPerformed(evt);
+            }
+        });
+        whisperCPPModelPanel.add(whCPPModelBrowseButton);
+
+        whisperCPPPanel.add(whisperCPPModelPanel);
 
         specificOptionsTabbedPane.addTab("Whisper CPP (local)", whisperCPPPanel);
 
@@ -388,6 +463,35 @@ public class ASRParameterDialog extends javax.swing.JDialog {
         promptTextArea.setText("");
     }//GEN-LAST:event_noPromptButtonActionPerformed
 
+    private void whCPPBrowseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_whCPPBrowseButtonActionPerformed
+        JFileChooser fc = new JFileChooser();
+        int retValue = fc.showOpenDialog(getParent());
+        if (retValue==JFileChooser.APPROVE_OPTION){
+            File f = fc.getSelectedFile();
+            whCPPTextField.setText(f.getAbsolutePath());
+        }        
+    }//GEN-LAST:event_whCPPBrowseButtonActionPerformed
+
+    private void whCPPModelBrowseButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_whCPPModelBrowseButtonActionPerformed
+        JFileChooser fc = new JFileChooser();
+        int retValue = fc.showOpenDialog(getParent());
+        if (retValue==JFileChooser.APPROVE_OPTION){
+            File f = fc.getSelectedFile();
+            whCPPModelTextField.setText(f.getAbsolutePath());
+        }        
+
+    }//GEN-LAST:event_whCPPModelBrowseButtonActionPerformed
+
+    private void whisperCPPRadioButtonItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_whisperCPPRadioButtonItemStateChanged
+        ButtonModel selection = activatedASRButtonGroup.getSelection();
+        if (selection == whisperCPPRadioButton.getModel()){
+            specificOptionsTabbedPane.setSelectedComponent(whisperCPPPanel);
+        }
+        if (selection == whisperOpenAIRadioButton.getModel()){
+            specificOptionsTabbedPane.setSelectedComponent(whisperOpenAIPanel);
+        }
+    }//GEN-LAST:event_whisperCPPRadioButtonItemStateChanged
+
     /**
      * @param args the command line arguments
      */
@@ -431,7 +535,7 @@ public class ASRParameterDialog extends javax.swing.JDialog {
         });
     }
     
-    public void setParameters(String apiKey, String prompt, String language){
+    public void setParameters(String apiKey, String prompt, String language, String whCPPExec, String whCPPModel, ASRBroker.ASR_METHODS method){
         apiKeyTextField.setText(apiKey);
         promptTextArea.setText(prompt);
         int index = 0;
@@ -442,14 +546,38 @@ public class ASRParameterDialog extends javax.swing.JDialog {
             }
         }
         sourceLanguageComboBox.setSelectedIndex(index);
+        
+        whCPPTextField.setText(whCPPExec);
+        whCPPModelTextField.setText(whCPPModel);
+        
+        
+        if (method==ASRBroker.ASR_METHODS.WHISPER_OPEN_AI_WEBSERVICE){
+            whisperOpenAIRadioButton.setSelected(true);
+        } else {
+            whisperCPPRadioButton.setSelected(true);
+        }
+        
+        
         updateOK();
     }
     
-    public HashMap<String, Object> getWhisperParameters() {
+    public HashMap<String, Object> getAllParameters() {
         HashMap<String, Object> result = new HashMap<>();
         result.put("SOURCE-LANGUAGE", ((String[])sourceLanguageComboBox.getSelectedItem())[0]);
         result.put("PROMPT", promptTextArea.getText());
         result.put("API-KEY", apiKeyTextField.getText());
+        result.put("WHISPER-CPP-EXECUTABLE", whCPPTextField.getText());
+        result.put("WHISPER-CPP-MODEL", whCPPModelTextField.getText());
+        
+        ASRBroker.ASR_METHODS method = ASRBroker.ASR_METHODS.WHISPER_CPP_LOCAL;
+        
+        ButtonModel selection = activatedASRButtonGroup.getSelection();
+        if (selection == whisperOpenAIRadioButton.getModel()){
+            method = ASRBroker.ASR_METHODS.WHISPER_OPEN_AI_WEBSERVICE;
+        }
+        
+        result.put("ASR-ACTIVATED-SERVICE", method);
+        
         return result;
     }
     
@@ -491,6 +619,14 @@ public class ASRParameterDialog extends javax.swing.JDialog {
     private javax.swing.JTabbedPane specificOptionsTabbedPane;
     private javax.swing.JRadioButton transcribeGPTRadioButton;
     private javax.swing.JPanel warningPanel;
+    private javax.swing.JButton whCPPBrowseButton;
+    private javax.swing.JLabel whCPPLabel;
+    private javax.swing.JLabel whCPPLabel1;
+    private javax.swing.JButton whCPPModelBrowseButton;
+    private javax.swing.JTextField whCPPModelTextField;
+    private javax.swing.JTextField whCPPTextField;
+    private javax.swing.JPanel whisperCPPExecutablePanel;
+    private javax.swing.JPanel whisperCPPModelPanel;
     private javax.swing.JPanel whisperCPPPanel;
     private javax.swing.JRadioButton whisperCPPRadioButton;
     private javax.swing.JPanel whisperOpenAIPanel;
