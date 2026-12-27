@@ -144,7 +144,7 @@ public class Constants {
         "/org/exmaralda/folker/tangoicons/othericons/mask_black.png",          // mask
         "/org/exmaralda/folker/tangoicons/tango-icon-theme-0.8.1/16x16/actions/media-seek-backward.png",   // move back cursor
             
-        "/org/exmaralda/partitureditor/partiture/Icons/openai-16-green.png",       // whisper ASR
+        "/org/exmaralda/partitureditor/partiture/Icons/asr.png",       // whisper ASR
             
         "/org/exmaralda/folker/tangoicons/tango-icon-theme-0.8.1/16x16/actions/go-down.png",           // scroll to time
             

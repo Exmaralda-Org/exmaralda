@@ -18,21 +18,21 @@ import org.exmaralda.folker.application.AbstractTimeviewPartiturPlayerControl;
  * Menu: File --> New
  * @author  thomas
  */
-public class WhisperASRAction extends AbstractApplicationAction {
+public class DoASRAction extends AbstractApplicationAction {
     
     
     /** Creates a new instance of NewAction
      * @param ac
      * @param name
      * @param icon */
-    public WhisperASRAction(AbstractTimeviewPartiturPlayerControl ac, String name, Icon icon) {
+    public DoASRAction(AbstractTimeviewPartiturPlayerControl ac, String name, Icon icon) {
         super(ac, name, icon);
     }
     
     @Override
     public void actionPerformed(ActionEvent e) {
-        System.out.println("[*** WhisperASRAction ***]");
-        applicationControl.whisperASR();
+        System.out.println("[*** DoASRAction ***]");
+        applicationControl.doASR();
     }
     
         

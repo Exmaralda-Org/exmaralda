@@ -40,7 +40,7 @@ import org.exmaralda.partitureditor.partiture.undo.UndoInformation;
 import org.exmaralda.partitureditor.sound.Playable;
 import org.exmaralda.partitureditor.sound.PlayableEvent;
 import org.exmaralda.partitureditor.sound.PlayableListener;
-import org.exmaralda.webservices.Whisper4EXMARaLDA;
+import org.exmaralda.webservices.ASR4EXMARaLDA;
 
 /**
  *
@@ -109,7 +109,7 @@ public abstract class AbstractTimeviewPartiturPlayerControl
     public org.exmaralda.folker.actions.partiturviewactions.AppendIntervalInPartiturAction appendIntervalInPartiturAction;
     public org.exmaralda.folker.actions.partiturviewactions.AssignTimesAction assignTimesAction;
     public org.exmaralda.folker.actions.partiturviewactions.AssignTimesToEventAction assignTimesToEventAction; // issue #374
-    public org.exmaralda.folker.actions.partiturviewactions.WhisperASRAction whisperASRAction;
+    public org.exmaralda.folker.actions.partiturviewactions.DoASRAction doASRAction;
     public org.exmaralda.folker.actions.partiturviewactions.AddIntervalInPartiturAction addIntervalInPartiturAction;
     // ---------------------------
     public org.exmaralda.folker.actions.waveformactions.ChangeZoomAction changeZoomAction;
@@ -195,8 +195,8 @@ public abstract class AbstractTimeviewPartiturPlayerControl
         addIntervalInPartiturAction = new org.exmaralda.folker.actions.partiturviewactions.AddIntervalInPartiturAction(this, 
                 Internationalizer.getString("Add interval"), c.getIcon(Constants.APPEND_INTERVAL_ICON));
 
-        whisperASRAction = new org.exmaralda.folker.actions.partiturviewactions.WhisperASRAction(this, 
-                "", c.getIcon(Constants.WHISPER_ASR_ICON));
+        doASRAction = new org.exmaralda.folker.actions.partiturviewactions.DoASRAction(this, 
+                "ASR", c.getIcon(Constants.WHISPER_ASR_ICON));
 
         assignTimesAction = new org.exmaralda.folker.actions.partiturviewactions.AssignTimesAction(this, "", c.getIcon(Constants.TIMESTAMP_EVENT_ICON));
         assignTimesAction.setEnabled(false);
@@ -213,15 +213,15 @@ public abstract class AbstractTimeviewPartiturPlayerControl
     public void setupWhisperASR(){
         String wavPath = partitur.getModel().getTranscription().getHead().getMetaInformation().getReferencedFile("wav");
         if (wavPath==null){
-            whisperASRAction.setEnabled(false);
+            doASRAction.setEnabled(false);
             return;
         }        
-        String whisperKey = Whisper4EXMARaLDA.getWhisperKey();
+        String whisperKey = ASR4EXMARaLDA.getWhisperKey();
         if (whisperKey==null || whisperKey.length()==0){
-            whisperASRAction.setEnabled(false);
+            doASRAction.setEnabled(false);
             return;            
         }
-        whisperASRAction.setEnabled(true);        
+        doASRAction.setEnabled(true);        
     }
     
 
@@ -497,7 +497,7 @@ public abstract class AbstractTimeviewPartiturPlayerControl
         playSelection();
     }
 
-    public void whisperASR() {
+    public void doASR() {
         //override in subclasses
     }
 

@@ -17,7 +17,7 @@ import javax.swing.JOptionPane;
  *
  * @author bernd
  */
-public class WhisperParameterDialog extends javax.swing.JDialog {
+public class ASRParameterDialog extends javax.swing.JDialog {
 
     public boolean approved = false;
 
@@ -26,7 +26,7 @@ public class WhisperParameterDialog extends javax.swing.JDialog {
      * @param parent
      * @param modal
      */
-    public WhisperParameterDialog(java.awt.Frame parent, boolean modal) {
+    public ASRParameterDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         sourceLanguageComboBox.setRenderer(new MAUSLanguagesComboBoxRenderer());                
@@ -98,9 +98,13 @@ public class WhisperParameterDialog extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        activatedASRButtonGroup = new javax.swing.ButtonGroup();
         mainPanel = new javax.swing.JPanel();
-        warningPanel = new javax.swing.JPanel();
-        showWarningButton = new javax.swing.JButton();
+        activeServicePanel = new javax.swing.JPanel();
+        whisperCPPRadioButton = new javax.swing.JRadioButton();
+        whisperOpenAIRadioButton = new javax.swing.JRadioButton();
+        transcribeGPTRadioButton = new javax.swing.JRadioButton();
+        RevAI = new javax.swing.JRadioButton();
         sourceLanguagePanel = new javax.swing.JPanel();
         sourceLanguageLabel = new javax.swing.JLabel();
         sourceLanguageComboBox = new javax.swing.JComboBox();
@@ -113,6 +117,11 @@ public class WhisperParameterDialog extends javax.swing.JDialog {
         hiatDEButton = new javax.swing.JButton();
         gatENButton = new javax.swing.JButton();
         gatDEButton = new javax.swing.JButton();
+        specificOptionsTabbedPane = new javax.swing.JTabbedPane();
+        whisperCPPPanel = new javax.swing.JPanel();
+        whisperOpenAIPanel = new javax.swing.JPanel();
+        warningPanel = new javax.swing.JPanel();
+        showWarningButton = new javax.swing.JButton();
         apikeyPanel = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         apiKeyTextField = new javax.swing.JTextField();
@@ -123,20 +132,32 @@ public class WhisperParameterDialog extends javax.swing.JDialog {
         cancelButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Whisper Parameters");
+        setTitle("ASR Parameters");
 
         mainPanel.setLayout(new javax.swing.BoxLayout(mainPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        showWarningButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/org/exmaralda/webservices/swing/hexagon-exclamation-solid.png"))); // NOI18N
-        showWarningButton.setText("Information about Whisper webservice");
-        showWarningButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                showWarningButtonActionPerformed(evt);
-            }
-        });
-        warningPanel.add(showWarningButton);
+        activeServicePanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Activated ASR Service", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12))); // NOI18N
 
-        mainPanel.add(warningPanel);
+        activatedASRButtonGroup.add(whisperCPPRadioButton);
+        whisperCPPRadioButton.setSelected(true);
+        whisperCPPRadioButton.setText("Whisper CPP (local)");
+        activeServicePanel.add(whisperCPPRadioButton);
+
+        activatedASRButtonGroup.add(whisperOpenAIRadioButton);
+        whisperOpenAIRadioButton.setText("Whisper OpenAI");
+        activeServicePanel.add(whisperOpenAIRadioButton);
+
+        activatedASRButtonGroup.add(transcribeGPTRadioButton);
+        transcribeGPTRadioButton.setText("TranscribeGPT");
+        transcribeGPTRadioButton.setEnabled(false);
+        activeServicePanel.add(transcribeGPTRadioButton);
+
+        activatedASRButtonGroup.add(RevAI);
+        RevAI.setText("RevAI");
+        RevAI.setEnabled(false);
+        activeServicePanel.add(RevAI);
+
+        mainPanel.add(activeServicePanel);
 
         sourceLanguagePanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Source Language"));
         sourceLanguagePanel.setLayout(new java.awt.BorderLayout());
@@ -212,6 +233,21 @@ public class WhisperParameterDialog extends javax.swing.JDialog {
 
         mainPanel.add(promptsPanel);
 
+        specificOptionsTabbedPane.addTab("Whisper CPP (local)", whisperCPPPanel);
+
+        whisperOpenAIPanel.setLayout(new javax.swing.BoxLayout(whisperOpenAIPanel, javax.swing.BoxLayout.Y_AXIS));
+
+        showWarningButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/org/exmaralda/webservices/swing/hexagon-exclamation-solid.png"))); // NOI18N
+        showWarningButton.setText("Information about Whisper webservice");
+        showWarningButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                showWarningButtonActionPerformed(evt);
+            }
+        });
+        warningPanel.add(showWarningButton);
+
+        whisperOpenAIPanel.add(warningPanel);
+
         apikeyPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("API key"));
         apikeyPanel.setLayout(new java.awt.BorderLayout());
 
@@ -243,7 +279,11 @@ public class WhisperParameterDialog extends javax.swing.JDialog {
         });
         apikeyPanel.add(getAPIKeyButton, java.awt.BorderLayout.PAGE_END);
 
-        mainPanel.add(apikeyPanel);
+        whisperOpenAIPanel.add(apikeyPanel);
+
+        specificOptionsTabbedPane.addTab("Whisper OpenAI (Web service)", whisperOpenAIPanel);
+
+        mainPanel.add(specificOptionsTabbedPane);
 
         getContentPane().add(mainPanel, java.awt.BorderLayout.CENTER);
 
@@ -365,20 +405,21 @@ public class WhisperParameterDialog extends javax.swing.JDialog {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(WhisperParameterDialog.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ASRParameterDialog.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(WhisperParameterDialog.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ASRParameterDialog.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(WhisperParameterDialog.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ASRParameterDialog.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(WhisperParameterDialog.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ASRParameterDialog.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the dialog */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                WhisperParameterDialog dialog = new WhisperParameterDialog(new javax.swing.JFrame(), true);
+                ASRParameterDialog dialog = new ASRParameterDialog(new javax.swing.JFrame(), true);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -422,6 +463,9 @@ public class WhisperParameterDialog extends javax.swing.JDialog {
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JRadioButton RevAI;
+    private javax.swing.ButtonGroup activatedASRButtonGroup;
+    private javax.swing.JPanel activeServicePanel;
     private javax.swing.JTextField apiKeyTextField;
     private javax.swing.JPanel apikeyPanel;
     private javax.swing.JButton cancelButton;
@@ -444,6 +488,12 @@ public class WhisperParameterDialog extends javax.swing.JDialog {
     private javax.swing.JComboBox sourceLanguageComboBox;
     private javax.swing.JLabel sourceLanguageLabel;
     private javax.swing.JPanel sourceLanguagePanel;
+    private javax.swing.JTabbedPane specificOptionsTabbedPane;
+    private javax.swing.JRadioButton transcribeGPTRadioButton;
     private javax.swing.JPanel warningPanel;
+    private javax.swing.JPanel whisperCPPPanel;
+    private javax.swing.JRadioButton whisperCPPRadioButton;
+    private javax.swing.JPanel whisperOpenAIPanel;
+    private javax.swing.JRadioButton whisperOpenAIRadioButton;
     // End of variables declaration//GEN-END:variables
 }

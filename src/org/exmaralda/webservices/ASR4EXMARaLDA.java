@@ -21,7 +21,7 @@ import org.xml.sax.SAXException;
  *
  * @author Schmidt
  */
-public class Whisper4EXMARaLDA {
+public class ASR4EXMARaLDA {
 
     
     AudioProcessor audioProcessor = new AudioProcessor();
@@ -48,9 +48,6 @@ public class Whisper4EXMARaLDA {
     public String modifiedEndID;
 
     public File createWhisperInputFile(BasicTranscription bt, double startTime, double endTime) throws JexmaraldaException, IOException, SAXException, FSMException, JDOMException{
-                        
-        
-        
         // **************************************
         // 3. convert and write the audio file
         // **************************************
@@ -81,13 +78,13 @@ public class Whisper4EXMARaLDA {
     public static void main(String[] args){
         try {
             BasicTranscription bt = new BasicTranscription("C:\\Users\\bernd\\Dropbox\\EXMARaLDA-Demokorpus\\PaulMcCartney\\PaulMcCartney.exb");
-            Whisper4EXMARaLDA m4e = new Whisper4EXMARaLDA();
+            ASR4EXMARaLDA m4e = new ASR4EXMARaLDA();
             File file = m4e.createWhisperInputFile(bt, 0.8, 1.6);
             WhisperConnector whisperConnector = new WhisperConnector("");           
             String result = whisperConnector.callWhisperSimple(file);            
             System.out.println(result);
         } catch (IOException | SAXException | JexmaraldaException | JDOMException | FSMException | URISyntaxException ex) {
-            Logger.getLogger(Whisper4EXMARaLDA.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(ASR4EXMARaLDA.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
         
@@ -112,5 +109,18 @@ public class Whisper4EXMARaLDA {
         return prompt;        
     }
     
+    public static String getWhisperCPPExecutablePath(){
+        java.util.prefs.Preferences settings = java.util.prefs.Preferences.userRoot().node("org.sfb538.exmaralda.PartiturEditor");        
+        // retrieve values from preferences
+        String prompt = settings.get("WHISPER-CPP-EXECUTABLE", "");
+        return prompt;        
+    }
+    
+    public static String getWhisperCPPEModelPath(){
+        java.util.prefs.Preferences settings = java.util.prefs.Preferences.userRoot().node("org.sfb538.exmaralda.PartiturEditor");        
+        // retrieve values from preferences
+        String prompt = settings.get("WHISPER-CPP-MODEL", "");
+        return prompt;        
+    }
     
 }

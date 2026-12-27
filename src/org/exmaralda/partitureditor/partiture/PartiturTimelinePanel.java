@@ -14,6 +14,7 @@ package org.exmaralda.partitureditor.partiture;
 import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dimension;
+import java.awt.Image;
 import java.awt.event.AdjustmentEvent;
 import java.awt.event.AdjustmentListener;
 import java.awt.event.InputEvent;
@@ -116,8 +117,13 @@ public class PartiturTimelinePanel extends javax.swing.JPanel
         appendIntervalButton.setAction(atppc.appendIntervalInPartiturAction);
         appendIntervalButton.setToolTipText("Append interval (ALT + '+')");
 
-        whisperASRButton.setAction(atppc.whisperASRAction);
-        whisperASRButton.setToolTipText("Whisper ASR");
+        doASRButton.setAction(atppc.doASRAction);
+        doASRButton.setToolTipText("Automatic Speech Recognition");
+        ImageIcon icon = (ImageIcon) doASRButton.getIcon();
+        doASRButton.setIcon(new ImageIcon(
+           icon.getImage().getScaledInstance(
+                16, 16, Image.SCALE_SMOOTH)
+        ));        
 
 
         assignTimesButton.setAction(atppc.assignTimesAction);
@@ -231,8 +237,8 @@ public class PartiturTimelinePanel extends javax.swing.JPanel
         assignTimesButton = new javax.swing.JButton();
         playbackModeToggleButton = new javax.swing.JToggleButton();
         eventControlPanel = new javax.swing.JPanel();
+        doASRButton = new javax.swing.JButton();
         addEventButton = new javax.swing.JButton();
-        whisperASRButton = new javax.swing.JButton();
         appendIntervalButton = new javax.swing.JButton();
         transcriptionControlsPanel = new javax.swing.JPanel();
         timeViewerScrollPane = new javax.swing.JScrollPane();
@@ -366,6 +372,9 @@ public class PartiturTimelinePanel extends javax.swing.JPanel
 
         timeViewerControlPanel.add(selectionControlPanel, java.awt.BorderLayout.EAST);
 
+        doASRButton.setText("jButton1");
+        eventControlPanel.add(doASRButton);
+
         addEventButton.setText("jButton1");
         addEventButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -373,9 +382,6 @@ public class PartiturTimelinePanel extends javax.swing.JPanel
             }
         });
         eventControlPanel.add(addEventButton);
-
-        whisperASRButton.setText("jButton1");
-        eventControlPanel.add(whisperASRButton);
 
         appendIntervalButton.setText("jButton1");
         eventControlPanel.add(appendIntervalButton);
@@ -443,6 +449,7 @@ public class PartiturTimelinePanel extends javax.swing.JPanel
     private javax.swing.JButton assignTimesButton;
     private javax.swing.JPanel bufferPanel;
     private javax.swing.JButton detachSelectionButton;
+    private javax.swing.JButton doASRButton;
     public javax.swing.JLabel durationLabel;
     private javax.swing.JPanel durationPanel;
     public javax.swing.JLabel endTimeLabel;
@@ -476,7 +483,6 @@ public class PartiturTimelinePanel extends javax.swing.JPanel
     private javax.swing.JScrollPane timeViewerScrollPane;
     private javax.swing.JPanel timeViewerValuesPanel;
     private javax.swing.JPanel transcriptionControlsPanel;
-    private javax.swing.JButton whisperASRButton;
     private javax.swing.JPanel zoomPanel;
     public javax.swing.JToggleButton zoomToggleButton;
     // End of variables declaration//GEN-END:variables

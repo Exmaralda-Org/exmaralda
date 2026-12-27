@@ -297,6 +297,11 @@
 
                   <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout"/>
                   <SubComponents>
+                    <Component class="javax.swing.JButton" name="doASRButton">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="jButton1"/>
+                      </Properties>
+                    </Component>
                     <Component class="javax.swing.JButton" name="addEventButton">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="jButton1"/>
@@ -304,11 +309,6 @@
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addEventButtonActionPerformed"/>
                       </Events>
-                    </Component>
-                    <Component class="javax.swing.JButton" name="whisperASRButton">
-                      <Properties>
-                        <Property name="text" type="java.lang.String" value="jButton1"/>
-                      </Properties>
                     </Component>
                     <Component class="javax.swing.JButton" name="appendIntervalButton">
                       <Properties>

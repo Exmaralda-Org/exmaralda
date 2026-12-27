@@ -29,7 +29,7 @@ import org.exmaralda.partitureditor.sound.JavaFXPlayer;
 import org.exmaralda.partitureditor.sound.MMFPlayer;
 import org.exmaralda.partitureditor.sound.Playable;
 import org.exmaralda.partitureditor.sound.PlayableEvent;
-import org.exmaralda.webservices.Whisper4EXMARaLDA;
+import org.exmaralda.webservices.ASR4EXMARaLDA;
 import org.exmaralda.webservices.WhisperConnector;
 import org.exmaralda.webservices.swing.InsertWhisperResultDialog;
 import org.jdom.JDOMException;
@@ -118,7 +118,9 @@ public class PartiturEditorTimeviewPlayerControl extends AbstractTimeviewPartitu
     }
 
     @Override
-    public void whisperASR() {        
+    public void doASR() {        
+        
+        // STEP 1 : Make sure we have a WAV file
         String wavPath = partitur.getModel().getTranscription().getHead().getMetaInformation().getReferencedFile("wav");
         if (wavPath==null){
             String message = "No WAV audio file assigned to this transcription.\n" 
@@ -129,6 +131,7 @@ public class PartiturEditorTimeviewPlayerControl extends AbstractTimeviewPartitu
         }
                 
         
+        // STEP 2 : Make sure we have a meaningful selection
         int editRow = -1;
         int editCol = -1;
         
@@ -147,17 +150,23 @@ public class PartiturEditorTimeviewPlayerControl extends AbstractTimeviewPartitu
             return;
         }
         
+        // STEP 3 : get the interval boundaries in seconds, not miliseconds
         final double startTime = selectionStart / 1000.0;
         final double endTime = selectionEnd / 1000.0;
         
         partitur.commitEdit(true);
+
+        
+        // STEP 4 : Do the actual recognition
+        
+
 
         // do this in a thread so we can report progress
         Thread whisperThread = new Thread(){
             @Override
             public void run() {
                 try { 
-                    Whisper4EXMARaLDA w4e = new Whisper4EXMARaLDA();
+                    ASR4EXMARaLDA w4e = new ASR4EXMARaLDA();
                     final File audioFile = w4e.createWhisperInputFile(partitur.getModel().getTranscription(), startTime, endTime);
                     
                     long fileLengthInBytes = audioFile.length();
@@ -172,12 +181,12 @@ public class PartiturEditorTimeviewPlayerControl extends AbstractTimeviewPartitu
                     
 
                     // call Whisper with the file 
-                    String whisperKey = Whisper4EXMARaLDA.getWhisperKey();
+                    String whisperKey = ASR4EXMARaLDA.getWhisperKey();
                     WhisperConnector wc = new WhisperConnector(whisperKey);
-                    System.out.println("Trying Whisper with " + audioFile.getAbsolutePath() + Double.toString(endTime));
+                    System.out.println("Trying Whisper with " + audioFile.getAbsolutePath());
                     //String result = wc.callWhisperSimple(audioFile);
-                    String language = Whisper4EXMARaLDA.getWhisperLanguage();
-                    String prompt = Whisper4EXMARaLDA.getWhisperPrompt();
+                    String language = ASR4EXMARaLDA.getWhisperLanguage();
+                    String prompt = ASR4EXMARaLDA.getWhisperPrompt();
                     String result = wc.callWhisperRegular(audioFile, language, prompt);
                     
 
@@ -203,7 +212,7 @@ public class PartiturEditorTimeviewPlayerControl extends AbstractTimeviewPartitu
         };
         
         
-        whisperASRAction.setEnabled(false);
+        doASRAction.setEnabled(false);
         
         whisperThread.start();
 
@@ -251,7 +260,7 @@ public class PartiturEditorTimeviewPlayerControl extends AbstractTimeviewPartitu
                 
             }
         }        
-        whisperASRAction.setEnabled(true);        
+        doASRAction.setEnabled(true);        
     }
 
     private String postProcessWhisperResult(String result) {

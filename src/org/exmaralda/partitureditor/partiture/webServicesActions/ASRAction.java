@@ -13,7 +13,7 @@ import org.exmaralda.partitureditor.jexmaralda.JexmaraldaException;
 import org.exmaralda.partitureditor.partiture.PartitureTableEvent;
 import org.exmaralda.partitureditor.partiture.PartitureTableWithActions;
 import org.exmaralda.webservices.swing.WebServiceProgessDialog;
-import org.exmaralda.webservices.swing.WhisperParameterDialog;
+import org.exmaralda.webservices.swing.ASRParameterDialog;
 import org.jdom.JDOMException;
 import org.xml.sax.SAXException;
 
@@ -24,24 +24,23 @@ import org.xml.sax.SAXException;
  * Menu: File --> New
  * @author  thomas
  */
-public class WhisperAction extends org.exmaralda.partitureditor.partiture.AbstractTableAction {
+public class ASRAction extends org.exmaralda.partitureditor.partiture.AbstractTableAction {
     
-    WebServiceProgessDialog pbd;
     
 
     /** Creates a new instance of NewAction
      * @param t
      * @param icon */
-    public WhisperAction(PartitureTableWithActions t, javax.swing.ImageIcon icon) {
-        super("Whisper...", icon, t);
+    public ASRAction(PartitureTableWithActions t, javax.swing.ImageIcon icon) {
+        super("Automatic Speech Recognition...", icon, t);
     }
     
     @Override
     public void actionPerformed(java.awt.event.ActionEvent actionEvent) {
         try {
             table.commitEdit(true);
-            System.out.println("WhisperAction!");
-            whisper();
+            System.out.println("ASRAction!");
+            asr();
             table.transcriptionChanged = false;
             table.clearUndo();
             table.clearSearchResult();
@@ -61,11 +60,11 @@ public class WhisperAction extends org.exmaralda.partitureditor.partiture.Abstra
     //List<Tier> languageTiers;
     
     
-    private void whisper() throws JexmaraldaException, IOException, JDOMException, SAXException, FSMException{
+    private void asr() throws JexmaraldaException, IOException, JDOMException, SAXException, FSMException{
         
         
         // let the user define parameters
-        WhisperParameterDialog whisperParameterDialog = new WhisperParameterDialog(table.parent, true);
+        ASRParameterDialog whisperParameterDialog = new ASRParameterDialog(table.parent, true);
         java.util.prefs.Preferences settings = java.util.prefs.Preferences.userRoot().node("org.sfb538.exmaralda.PartiturEditor");
         
         // retrieve values from preferences
